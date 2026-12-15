@@ -1,0 +1,45 @@
+name: ZiJia
+options:
+  bundleIdPrefix: com.ycsu
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  ZiJiaKit:
+    path: ../Packages/ZiJiaKit
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ZiJia:
+    type: application
+    platform: iOS
+    sources:
+      - path: ZiJia
+    dependencies:
+      - package: ZiJiaKit
+    info:
+      path: ZiJia/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: 紫家
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocalNetworkUsageDescription: 连接家里 Mac mini 上的紫家服务器，同步菜谱、点菜和花销。
+        # 家里服务器走 http（局域网 / Tailscale IP），允许本地网络明文
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ycsu.ZiJia
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+schemes:
+  ZiJia:
+    build:
+      targets:
+        ZiJia: all
